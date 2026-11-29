@@ -2,418 +2,496 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('chamados_ti_theme');
+      if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      if (t === 'dark') document.documentElement.classList.add('dark');
+    } catch (e) {}
+  })();
+</script>
 <title>Chamado de TI · N1</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { sans: ['Inter', 'sans-serif'] },
+        colors: { navy: '#0f172a', hospital: '#0284c7', hospitalDark: '#0369a1' }
+      }
+    }
+  }
+</script>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap');
-
-  :root{
-    --ink:#0f1b24;
-    --ink-soft:#4a5c68;
-    --line:#d8e1e6;
-    --paper:#eef3f5;
-    --card:#ffffff;
-    --teal:#0d6e6e;
-    --teal-deep:#08494d;
-    --low:#2f8f5b;
-    --med:#c07a12;
-    --high:#c23b3b;
-    --radius:14px;
+  @media screen {
+    html.dark body{background-color:#0a101e}
+    html.dark .bg-white{background-color:#131c31}
+    html.dark .bg-slate-50{background-color:#17223a}
+    html.dark .bg-slate-50\/80{background-color:#17223a}
+    html.dark .bg-slate-100{background-color:#1e2b47}
+    html.dark .bg-sky-50{background-color:rgba(14,165,233,.14)}
+    html.dark .bg-sky-100{background-color:rgba(14,165,233,.22)}
+    html.dark .bg-emerald-50{background-color:rgba(16,185,129,.14)}
+    html.dark .bg-amber-50{background-color:rgba(245,158,11,.13)}
+    html.dark .bg-red-50{background-color:rgba(239,68,68,.14)}
+    html.dark .border-slate-200{border-color:#2a3a5a}
+    html.dark .border-slate-200\/80{border-color:#2a3a5a}
+    html.dark .border-slate-200\/90{border-color:#2a3a5a}
+    html.dark .border-slate-100{border-color:#1e2b47}
+    html.dark .text-navy{color:#f1f5f9}
+    html.dark .text-slate-400{color:#7c8ba3}
+    html.dark .text-slate-500{color:#94a3b8}
+    html.dark .text-slate-600{color:#b4c0d3}
+    html.dark .text-slate-700{color:#cbd5e1}
+    html.dark .text-hospital{color:#38bdf8}
+    html.dark .text-hospitalDark{color:#7dd3fc}
+    html.dark .hover\:bg-slate-100:hover{background-color:#1e2b47}
+    html.dark .hover\:bg-slate-50:hover{background-color:#17223a}
+    html.dark .focus\:bg-white:focus{background-color:#131c31}
+    html.dark input, html.dark select, html.dark textarea{color:#e2e8f0}
+    html.dark input::placeholder, html.dark textarea::placeholder{color:#64748b}
+    html.dark{color-scheme:dark}
+    .theme-ico-dark{display:none}
+    html.dark .theme-ico-light{display:none}
+    html.dark .theme-ico-dark{display:inline-block}
   }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{
-    font-family:'Manrope',system-ui,sans-serif;
-    background:
-      radial-gradient(1200px 600px at 100% -10%, #dcebe9 0%, transparent 60%),
-      var(--paper);
-    color:var(--ink);
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    padding:32px 16px 64px;
-  }
-  .shell{
-    width:100%;
-    max-width:600px;
-  }
-
-  /* Header */
-  .brand{
-    display:flex;
-    align-items:baseline;
-    justify-content:space-between;
-    margin-bottom:18px;
-    padding:0 4px;
-  }
-  .brand .mark{
-    display:flex;
-    align-items:center;
-    gap:10px;
-  }
-  .mark-dot{
-    width:10px;height:10px;border-radius:50%;
-    background:var(--teal);
-    box-shadow:0 0 0 4px rgba(13,110,110,.15);
-  }
-  .brand h1{
-    font-size:15px;
-    font-weight:700;
-    letter-spacing:.01em;
-    margin:0;
-    color:var(--teal-deep);
-  }
-  .brand .sla{
-    font-family:'IBM Plex Mono',monospace;
-    font-size:11px;
-    color:var(--ink-soft);
-  }
-
-  /* Hero strip */
-  .hero{
-    background:linear-gradient(135deg,var(--teal-deep),var(--teal) 70%);
-    border-radius:var(--radius);
-    padding:26px 26px 24px;
-    color:#eefbf8;
-    margin-bottom:14px;
-    position:relative;
-    overflow:hidden;
-  }
-  .hero::after{
-    content:"";
-    position:absolute;
-    right:-40px; top:-40px;
-    width:180px; height:180px;
-    border-radius:50%;
-    background:radial-gradient(circle, rgba(255,255,255,.14), transparent 70%);
-  }
-  .hero h2{
-    font-size:22px;
-    line-height:1.25;
-    font-weight:800;
-    margin:0 0 6px;
-    max-width:32ch;
-    letter-spacing:-0.01em;
-  }
-  .hero p{
-    margin:0;
-    font-size:13.5px;
-    color:#cdeae4;
-    max-width:40ch;
-  }
-  .hero .badge{
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    margin-top:14px;
-    font-family:'IBM Plex Mono',monospace;
-    font-size:11px;
-    background:rgba(255,255,255,.12);
-    border:1px solid rgba(255,255,255,.25);
-    padding:5px 10px;
-    border-radius:100px;
-  }
-
-  /* Card */
-  .card{
-    background:var(--card);
-    border-radius:var(--radius);
-    border:1px solid var(--line);
-    padding:26px 24px 24px;
-  }
-
-  .field{ margin-bottom:20px; }
-  .field:last-of-type{ margin-bottom:0; }
-
-  label.form-label{
-    display:block;
-    font-weight:700;
-    font-size:13px;
-    color:var(--ink);
-    margin-bottom:7px;
-  }
-  label.form-label .hint{
-    font-weight:500;
-    color:var(--ink-soft);
-    font-size:12px;
-  }
-
-  input[type="text"], select, textarea{
-    width:100%;
-    padding:12px 13px;
-    border:1.5px solid var(--line);
-    border-radius:10px;
-    font-size:14.5px;
-    font-family:inherit;
-    color:var(--ink);
-    background:#fbfcfc;
-    transition:border-color .15s ease, background .15s ease;
-  }
-  input[type="text"]:focus, select:focus, textarea:focus{
-    outline:none;
-    border-color:var(--teal);
-    background:#fff;
-  }
-  textarea{ resize:vertical; min-height:76px; }
-
-  /* Problem grid — as tappable chips, not plain checkbox rows */
-  .checkbox-group{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:8px;
-  }
-  .checkbox-item{
-    display:flex;
-    align-items:center;
-    gap:9px;
-    font-size:13px;
-    color:var(--ink);
-    padding:11px 12px;
-    border:1.5px solid var(--line);
-    border-radius:10px;
-    cursor:pointer;
-    background:#fbfcfc;
-    transition:border-color .15s ease, background .15s ease;
-    user-select:none;
-  }
-  .checkbox-item:has(input:checked){
-    border-color:var(--teal);
-    background:#eaf5f3;
-  }
-  .checkbox-item input{
-    accent-color:var(--teal);
-    width:15px;height:15px;
-    flex-shrink:0;
-    cursor:pointer;
-  }
-  @media (max-width:420px){
-    .checkbox-group{ grid-template-columns:1fr; }
-  }
-
-  /* Urgency — segmented control instead of a plain <select> feel */
-  .urgency-group{
-    display:grid;
-    grid-template-columns:1fr 1fr 1fr;
-    gap:8px;
-  }
-  .urgency-item{
-    position:relative;
-  }
-  .urgency-item input{
-    position:absolute;
-    opacity:0;
-    inset:0;
-    cursor:pointer;
-  }
-  .urgency-item label{
-    display:block;
-    text-align:center;
-    padding:10px 4px;
-    border-radius:10px;
-    border:1.5px solid var(--line);
-    font-size:12.5px;
-    font-weight:700;
-    color:var(--ink-soft);
-    background:#fbfcfc;
-    transition:all .15s ease;
-  }
-  .urgency-item input:checked + label{ color:#fff; border-color:transparent; }
-  .urgency-item.low input:checked + label{ background:var(--low); }
-  .urgency-item.med input:checked + label{ background:var(--med); }
-  .urgency-item.high input:checked + label{ background:var(--high); }
-  .urgency-item label small{
-    display:block;
-    font-weight:500;
-    font-size:10.5px;
-    margin-top:2px;
-    opacity:.85;
-  }
-
-  button{
-    margin-top:24px;
-    width:100%;
-    padding:15px;
-    background:var(--teal);
-    color:#fff;
-    border:none;
-    border-radius:10px;
-    font-size:15.5px;
-    font-weight:700;
-    font-family:inherit;
-    cursor:pointer;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:9px;
-    transition:background .15s ease, transform .1s ease;
-  }
-  button:hover{ background:var(--teal-deep); }
-  button:active{ transform:scale(.99); }
-  button svg{ width:18px; height:18px; }
-
-  .footnote{
-    text-align:center;
-    font-size:11.5px;
-    color:var(--ink-soft);
-    margin-top:14px;
-  }
+  :root{ padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); }
 </style>
 </head>
-<body>
+<body class="bg-[#f8fafc] text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
-<div class="shell">
+  <div id="toast-container" class="fixed bottom-5 right-5 left-5 sm:left-auto z-50 flex flex-col gap-2"></div>
 
-  <div class="brand">
-    <div class="mark">
-      <span class="mark-dot"></span>
-      <h1>Suporte de TI</h1>
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200/90 sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-hospital text-white flex items-center justify-center shrink-0">
+          <i data-lucide="life-buoy" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="text-sm font-extrabold text-navy leading-tight">Suporte de TI</h1>
+          <p class="text-[11px] text-slate-500 leading-tight">N1 · resposta em minutos</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="relogioTopo" class="hidden sm:inline-block text-[11px] font-bold font-mono px-3 py-1.5 rounded-full bg-sky-100 text-hospitalDark">--/--/---- --:--</span>
+        <button onclick="toggleTheme()" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-navy transition-colors cursor-pointer" title="Alternar tema">
+          <i data-lucide="sun" class="w-5 h-5 theme-ico-light"></i>
+          <i data-lucide="moon" class="w-5 h-5 theme-ico-dark"></i>
+        </button>
+      </div>
     </div>
-    <span class="sla">N1 · resposta em minutos</span>
-  </div>
+    <div class="sm:hidden text-center pb-2">
+      <span id="relogioTopoMobile" class="text-[11px] font-bold font-mono px-3 py-1 rounded-full bg-sky-100 text-hospitalDark">--/--/---- --:--</span>
+    </div>
+  </header>
 
-  <div class="card">
-    <form id="formChamado">
+  <main class="max-w-5xl mx-auto w-full px-4 sm:px-6 py-5 sm:py-6 space-y-5 flex-1">
 
-      <div class="field">
-        <label class="form-label" for="nome">Seu nome completo</label>
-        <input type="text" id="nome" placeholder="Ex: Maria Souza" required>
+    <!-- Banner -->
+    <section class="rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-hospitalDark to-hospital text-white relative overflow-hidden flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-white/10 pointer-events-none"></div>
+      <div class="relative">
+        <h2 class="text-lg sm:text-xl font-extrabold leading-snug">Abra seu chamado em segundos, direto para a equipe de TI</h2>
+        <p class="text-xs sm:text-sm text-sky-100 mt-1">Toque nos botões — sem precisar digitar.</p>
       </div>
+      <span class="inline-flex items-center gap-1.5 text-[11px] font-bold bg-white/15 border border-white/25 px-3 py-1.5 rounded-full relative self-start sm:self-center shrink-0">
+        <i data-lucide="clock" class="w-3.5 h-3.5"></i> Data e hora registradas automaticamente
+      </span>
+    </section>
 
-      <div class="field">
-        <label class="form-label" for="setor">Setor / Departamento</label>
-        <input list="lista-setores" id="setor" name="setor" placeholder="Digite ou selecione seu setor" required autocomplete="off">
-        <datalist id="lista-setores">
-          <option value="SUPERVISÃO ADM">
-          <option value="RH">
-          <option value="Direção Geral">
-          <option value="Direção Clínica">
-          <option value="Direção ADM">
-          <option value="Coord. Multidisciplinar">
-          <option value="Coord. ADM">
-          <option value="Coord. Enfermagem">
-          <option value="Coord. Ambulatório">
-          <option value="NIR (Núcleo Interno de Regulação)">
-          <option value="Núcleos">
-          <option value="Farmácia">
-          <option value="Farmácia Ambulatórial">
-          <option value="Faturamento">
-          <option value="Marcação de Consultas">
-          <option value="Entrega de Exames">
-          <option value="Dermato">
-          <option value="UTI 1">
-          <option value="UTI 2">
-          <option value="Posto A">
-          <option value="Posto B">
-          <option value="Posto C">
-          <option value="Almoxarifado Dermato">
-          <option value="Almoxarifado Internação">
-          <option value="Recepção Internação">
-          <option value="CPD">
-          <option value="EPMED">
-          <option value="Imunização">
-          <option value="NEP">
-          <option value="SAME">
-          <option value="Serviço Social Dermato">
-          <option value="Serviço Social Internação">
-        </datalist>
-      </div>
+    <form id="formChamado" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-      <div class="field">
-        <label class="form-label">O que está acontecendo? <span class="hint">— selecione um ou mais</span></label>
-        <div class="checkbox-group">
-          <label class="checkbox-item"><input type="checkbox" name="problemas" value="Impressora (Papel preso / Não imprime)">Impressora</label>
-          <label class="checkbox-item"><input type="checkbox" name="problemas" value="Sem acesso à Internet / Rede">Sem internet/rede</label>
-          <label class="checkbox-item"><input type="checkbox" name="problemas" value="Troca de Toner / Cartucho">Troca de toner</label>
-          <label class="checkbox-item"><input type="checkbox" name="problemas" value="Computador não liga">Computador não liga</label>
-          <label class="checkbox-item"><input type="checkbox" name="problemas" value="Sistema / Programa travando">Programa travando</label>
-          <label class="checkbox-item"><input type="checkbox" name="problemas" value="Reset de Senha / Login bloqueado">Reset de senha</label>
-          <label class="checkbox-item"><input type="checkbox" name="problemas" value="Teclado / Mouse com defeito">Teclado / mouse</label>
-          <label class="checkbox-item"><input type="checkbox" name="problemas" value="Lentidão geral no PC">Lentidão no PC</label>
-          <label class="checkbox-item"><input type="checkbox" name="problemas" value="Monitor sem imagem / Apagado">Monitor sem imagem</label>
-          <label class="checkbox-item"><input type="checkbox" name="problemas" value="Outro problema">Outro / não listado</label>
-        </div>
-      </div>
+      <!-- Coluna Esquerda (PC): Setores e Urgência -->
+      <div class="lg:col-span-7 space-y-5">
 
-      <div class="field">
-        <label class="form-label">Qual a urgência?</label>
-        <div class="urgency-group">
-          <div class="urgency-item low">
-            <input type="radio" name="prioridade" id="p-baixa" value="Baixa">
-            <label for="p-baixa">Baixa<small>pode esperar</small></label>
+        <!-- 1. Setor (Todos visíveis sem scroll interno) -->
+        <section class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <label class="text-xs font-bold text-slate-600 uppercase tracking-wider">1. Toque no seu setor</label>
+            <span id="setorSelecionadoTag" class="text-xs font-bold text-hospitalDark bg-sky-50 px-2.5 py-1 rounded-lg">Nenhum selecionado</span>
           </div>
-          <div class="urgency-item med">
-            <input type="radio" name="prioridade" id="p-media" value="Média" checked>
-            <label for="p-media">Média<small>atrapalha</small></label>
+          <div class="relative mb-3">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="filtroSetor" oninput="filtrarSetores()" placeholder="Filtrar setor rapidamente..."
+              class="w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3.5 py-2 text-sm font-medium focus:bg-white focus:border-hospital focus:ring-2 focus:ring-sky-500/20 outline-none transition-all">
           </div>
-          <div class="urgency-item high">
-            <input type="radio" name="prioridade" id="p-alta" value="Alta">
-            <label for="p-alta">Alta<small>setor parado</small></label>
-          </div>
-        </div>
+          <input type="hidden" id="setor" required>
+          <div id="gridSetores" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2"></div>
+        </section>
+
+        <!-- 3. Urgência -->
+        <section class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 sm:p-5">
+          <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2.5">3. Qual a urgência?</label>
+          <div class="grid grid-cols-3 gap-2 bg-slate-100 p-1.5 rounded-xl" id="urgencia-grid"></div>
+        </section>
+
       </div>
 
-      <div class="field">
-        <label class="form-label" for="descricao">Mais detalhes <span class="hint">— opcional</span></label>
-        <textarea id="descricao" placeholder="Número da impressora, mensagem de erro, horário que começou..."></textarea>
+      <!-- Coluna Direita (PC): Problemas, Observação e Envio -->
+      <div class="lg:col-span-5 space-y-5 lg:sticky lg:top-20">
+
+        <!-- 2. Problemas -->
+        <section class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 sm:p-5">
+          <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2.5">2. O que está acontecendo? <span class="font-medium normal-case text-slate-400">— um ou mais</span></label>
+          <div class="grid grid-cols-2 gap-2" id="problemas-grid"></div>
+        </section>
+
+        <!-- 4. Observação com sugestões dinâmicas -->
+        <section class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-2.5">
+            <label class="text-xs font-bold text-slate-600 uppercase tracking-wider">4. Observação <span class="font-medium normal-case text-slate-400">(sugestões)</span></label>
+            <button type="button" onclick="limparObservacao()" class="text-xs font-bold text-red-600 hover:text-red-700 cursor-pointer">Limpar texto</button>
+          </div>
+
+          <div id="containerSugestoes" class="flex flex-col gap-2.5 mb-3"></div>
+
+          <textarea id="descricao" rows="3" placeholder="Toque nas sugestões acima ou escreva aqui se precisar..."
+            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:bg-white focus:border-hospital focus:ring-2 focus:ring-sky-500/20 outline-none transition-all resize-none"></textarea>
+        </section>
+
+        <button type="button" onclick="enviarParaWhatsApp()"
+          class="w-full py-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[.99] text-white font-bold text-sm shadow-md shadow-emerald-900/20 transition-all flex items-center justify-center gap-2.5 cursor-pointer">
+          <i data-lucide="send" class="w-5 h-5"></i>
+          Enviar chamado agora
+        </button>
+
+        <p class="text-center text-xs text-slate-500">Data e hora são registradas automaticamente no envio.</p>
       </div>
 
-      <button type="button" onclick="enviarParaWhatsApp()">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.39c1.44.79 3.06 1.2 4.72 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0012.04 2z" opacity=".001"/><path d="M17.47 14.38c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.22 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg>
-        Enviar chamado pelo WhatsApp
-      </button>
     </form>
-  </div>
-
-  <p class="footnote">Seus dados vão apenas para a equipe de TI interna.</p>
-</div>
+  </main>
 
 <script>
-function enviarParaWhatsApp() {
-    const numeroTI = "5598992141185";
+  const setores = [
+    "SUPERVISÃO ADM", "RH", "Direção Geral", "Direção Clínica", "Direção ADM",
+    "Coord. Multidisciplinar", "Coord. ADM", "Coord. Enfermagem", "Coord. Ambulatório",
+    "NIR", "Núcleos", "Farmácia", "Farmácia Ambulatorial", "Faturamento",
+    "Marcação de Consultas", "Entrega de Exames", "Dermato", "UTI 1", "UTI 2",
+    "Posto A", "Posto B", "Posto C", "Almoxarifado Dermato", "Almoxarifado Internação",
+    "Recepção Internação", "CPD", "EPMED", "Imunização", "NEP", "SAME",
+    "Serviço Social Dermato", "Serviço Social Internação"
+  ];
 
-    const nome = document.getElementById("nome").value;
-    const setor = document.getElementById("setor").value;
-    const prioridadeEl = document.querySelector('input[name="prioridade"]:checked');
-    const prioridade = prioridadeEl ? prioridadeEl.value : "Média";
-    const descricao = document.getElementById("descricao").value || "Nenhuma observação informada.";
+  const PROBLEMAS = [
+    { label: 'Impressora', value: 'Impressora (Papel preso / Não imprime)', key: 'impressora', icon: 'printer' },
+    { label: 'Sem internet/rede', value: 'Sem acesso à Internet / Rede', key: 'rede', icon: 'wifi-off' },
+    { label: 'Troca de toner', value: 'Troca de Toner / Cartucho', key: 'toner', icon: 'package' },
+    { label: 'PC não liga', value: 'Computador não liga', key: 'pc_nao_liga', icon: 'power' },
+    { label: 'Sistema travando', value: 'Sistema / Programa travando', key: 'sistema', icon: 'alert-triangle' },
+    { label: 'Reset de senha', value: 'Reset de Senha / Login bloqueado', key: 'senha', icon: 'lock' },
+    { label: 'Teclado / mouse', value: 'Teclado / Mouse com defeito', key: 'perifericos', icon: 'mouse' },
+    { label: 'Lentidão no PC', value: 'Lentidão geral no PC', key: 'lentidao', icon: 'gauge' },
+    { label: 'Monitor apagado', value: 'Monitor sem imagem / Apagado', key: 'monitor', icon: 'monitor-x' },
+    { label: 'Outro problema', value: 'Outro problema', key: 'outro', icon: 'help-circle' },
+  ];
 
-    const checkboxes = document.querySelectorAll('input[name="problemas"]:checked');
-    let problemasSelecionados = [];
-    checkboxes.forEach((cb) => problemasSelecionados.push(cb.value));
+  const URGENCIAS = [
+    { label: 'Baixa', sub: 'pode esperar', value: 'Baixa', on: 'bg-emerald-600 text-white shadow-xs' },
+    { label: 'Média', sub: 'atrapalha', value: 'Média', on: 'bg-amber-500 text-white shadow-xs' },
+    { label: 'Alta', sub: 'setor parado', value: 'Alta', on: 'bg-red-600 text-white shadow-xs' },
+  ];
+  let urgenciaSelecionada = 'Média';
 
-    if (!nome.trim() || !setor.trim()) {
-        alert("Por favor, preencha seu nome e selecione/digite seu setor.");
-        return;
-    }
-    if (problemasSelecionados.length === 0) {
-        alert("Por favor, selecione pelo menos um problema da lista.");
-        return;
-    }
+  const sugestoesPorProblema = {
+    impressora: { titulo: "🖨️ Detalhes da Impressora", itens: [
+      "Papel atolado dentro da impressora", "Não puxa papel da bandeja",
+      "Impressão saindo falhada ou manchada", "Documento fica na fila e não imprime",
+      "Luz vermelha / erro piscando no painel"
+    ]},
+    rede: { titulo: "🌐 Detalhes de Internet / Rede", itens: [
+      "Ícone de rede com globo / sem conexão", "Apenas este computador está sem internet",
+      "Todo o setor ficou sem rede", "Cabo de rede desconectado ou solto",
+      "Internet oscilando / caindo toda hora"
+    ]},
+    toner: { titulo: "⬛ Detalhes de Toner / Tinta", itens: [
+      "Aviso de toner vazio / substituir toner", "Impressão saindo muito clara / ilegível",
+      "Tinta colorida ou preta acabou (Tanque)", "Precisa de toner reserva no setor",
+      "Toner trocado mas continua dando erro"
+    ]},
+    pc_nao_liga: { titulo: "🔌 Detalhes do PC que não liga", itens: [
+      "Não acende nenhuma luz ao apertar o botão", "Luz acende, mas não dá sinal na tela",
+      "Faz apito (bipe) e não inicia", "Desligou sozinho e não liga mais",
+      "Estabilizador / tomada sem energia"
+    ]},
+    sistema: { titulo: "⏳ Detalhes do Sistema Travando", itens: [
+      "MedTrack / PEP não abre ou travou", "Tela congelada (mouse não mexe)",
+      "Sistema fecha sozinho ao tentar salvar", "Erro de servidor / banco de dados",
+      "Navegador ou PDF não responde"
+    ]},
+    senha: { titulo: "🔑 Detalhes de Senha / Login", itens: [
+      "Senha expirada no sistema (MedTrack/PEP)", "Usuário bloqueado por tentativas",
+      "Esqueci a senha de acesso", "Novo funcionário precisando de login",
+      "Senha do Windows / rede não entra"
+    ]},
+    perifericos: { titulo: "🖱️ Detalhes de Teclado / Mouse", itens: [
+      "Mouse não mexe ou clique falhando", "Teclado com teclas falhando / digitando sozinho",
+      "Cabo USB com mau contato", "Necessário substituir periférico quebrado",
+      "Leitor de código de barras não lê"
+    ]},
+    lentidao: { titulo: "🐢 Detalhes de Lentidão", itens: [
+      "Demora muito para ligar e abrir programas", "Trava ao abrir várias abas ou PDFs",
+      "Já reiniciei o PC e continua lento", "Tela preta demorando antes do login",
+      "Disco 100% / computador esquentando"
+    ]},
+    monitor: { titulo: "🖥️ Detalhes do Monitor", itens: [
+      "Tela totalmente preta (luz apagada)", "Aparece mensagem 'Sem Sinal' / 'Gestão de Energia'",
+      "Tela piscando ou com listras/cores estranhas", "Cabo de força ou vídeo (VGA/HDMI) solto",
+      "Botão de ligar do monitor com defeito"
+    ]},
+    outro: { titulo: "❓ Detalhes Gerais", itens: [
+      "Setor parado no momento", "Paciente aguardando atendimento",
+      "Precisa instalar programa específico", "Problema de áudio / som no computador",
+      "Solicitação de remanejamento de equipamento"
+    ]},
+  };
 
-    // Obtém data e hora atuais no formato pt-BR (ex: 28/05/2024 14:30)
+  const sugestoesPadrao = {
+    titulo: "⚡ Atalhos Gerais",
+    itens: [
+      "Setor parado no momento", "Já reiniciei o computador",
+      "Acontece em todos os PCs da sala", "Paciente aguardando atendimento",
+      "Urgente para fechamento do turno"
+    ]
+  };
+
+  // ---------- Relógio ----------
+  function atualizarRelogio() {
     const agora = new Date();
-    const dataHoraFormatada = agora.toLocaleString('pt-BR', {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit'
+    const formatado = agora.toLocaleString('pt-BR', {
+      day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+    });
+    document.getElementById('relogioTopo').textContent = formatado;
+    document.getElementById('relogioTopoMobile').textContent = formatado;
+  }
+
+  // ---------- Setores ----------
+  function renderizarSetores(filtro = "") {
+    const grid = document.getElementById("gridSetores");
+    const setorAtual = document.getElementById("setor").value;
+    grid.innerHTML = "";
+    const termo = filtro.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+    setores.forEach(s => {
+      const sNorm = s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      if (!sNorm.includes(termo)) return;
+      const ativo = s === setorAtual;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = s;
+      btn.className = "min-h-[42px] py-2 px-2 rounded-xl text-xs font-bold text-center leading-tight transition-all cursor-pointer border flex items-center justify-center " +
+        (ativo
+          ? "bg-hospital text-white border-hospital shadow-xs"
+          : "bg-slate-50 text-slate-600 border-slate-200 hover:border-hospital hover:bg-sky-50");
+      btn.onclick = () => selecionarSetor(s);
+      grid.appendChild(btn);
+    });
+  }
+
+  function selecionarSetor(nomeSetor) {
+    document.getElementById("setor").value = nomeSetor;
+    document.getElementById("setorSelecionadoTag").textContent = nomeSetor;
+    try { localStorage.setItem("ultimoSetorTI", nomeSetor); } catch(e) {}
+    renderizarSetores(document.getElementById("filtroSetor").value);
+  }
+
+  function filtrarSetores() {
+    renderizarSetores(document.getElementById("filtroSetor").value);
+  }
+
+  // ---------- Problemas ----------
+  function renderProblemas() {
+    const grid = document.getElementById('problemas-grid');
+    grid.innerHTML = PROBLEMAS.map(p => `
+      <button type="button" data-value="${p.value}" data-key="${p.key}" onclick="toggleProblema(this)"
+        class="problema-btn flex items-center gap-2 text-left px-3 py-2.5 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 transition-all cursor-pointer min-h-[42px]">
+        <i data-lucide="${p.icon}" class="w-4 h-4 shrink-0"></i>
+        <span class="leading-tight">${p.label}</span>
+      </button>
+    `).join('');
+    lucide.createIcons();
+  }
+
+  function toggleProblema(btn) {
+    const ativo = btn.classList.toggle('is-active');
+    if (ativo) {
+      btn.classList.remove('border-slate-200', 'bg-slate-50', 'text-slate-600');
+      btn.classList.add('border-sky-500', 'bg-sky-50', 'text-hospitalDark');
+    } else {
+      btn.classList.add('border-slate-200', 'bg-slate-50', 'text-slate-600');
+      btn.classList.remove('border-sky-500', 'bg-sky-50', 'text-hospitalDark');
+    }
+    atualizarSugestoes();
+  }
+
+  // ---------- Urgência ----------
+  function renderUrgencias() {
+    const grid = document.getElementById('urgencia-grid');
+    grid.innerHTML = URGENCIAS.map(u => `
+      <button type="button" data-value="${u.value}" data-on="${u.on}" onclick="selecionarUrgencia(this)"
+        class="urgencia-btn py-2.5 px-2 rounded-lg text-xs font-bold text-slate-600 transition-all cursor-pointer flex flex-col items-center justify-center gap-0.5">
+        <span>${u.label}</span><span class="text-[10px] font-medium opacity-80">${u.sub}</span>
+      </button>
+    `).join('');
+    aplicarUrgenciaVisual();
+  }
+
+  function selecionarUrgencia(btn) {
+    urgenciaSelecionada = btn.dataset.value;
+    aplicarUrgenciaVisual();
+  }
+
+  function aplicarUrgenciaVisual() {
+    document.querySelectorAll('.urgencia-btn').forEach(btn => {
+      const onClasses = btn.dataset.on.split(' ');
+      if (btn.dataset.value === urgenciaSelecionada) {
+        btn.classList.add(...onClasses);
+        btn.classList.remove('bg-white');
+      } else {
+        btn.classList.remove(...onClasses);
+        btn.classList.add('bg-white');
+      }
+    });
+  }
+
+  // ---------- Sugestões dinâmicas ----------
+  function atualizarSugestoes() {
+    const container = document.getElementById("containerSugestoes");
+    const marcados = document.querySelectorAll('.problema-btn.is-active');
+    const textoAtual = document.getElementById("descricao").value;
+    container.innerHTML = "";
+
+    if (marcados.length === 0) {
+      container.appendChild(criarBlocoSugestao(sugestoesPadrao.titulo, sugestoesPadrao.itens, textoAtual));
+      return;
+    }
+
+    marcados.forEach(btn => {
+      const chave = btn.dataset.key;
+      const dados = sugestoesPorProblema[chave];
+      if (dados) container.appendChild(criarBlocoSugestao(dados.titulo, dados.itens, textoAtual));
+    });
+  }
+
+  function criarBlocoSugestao(titulo, itens, textoAtual) {
+    const box = document.createElement("div");
+    box.className = "bg-slate-50 border border-slate-200 rounded-xl p-3";
+
+    const titleEl = document.createElement("span");
+    titleEl.className = "block text-[11px] font-extrabold uppercase tracking-wider text-hospitalDark mb-2";
+    titleEl.textContent = titulo;
+    box.appendChild(titleEl);
+
+    const chipsWrap = document.createElement("div");
+    chipsWrap.className = "flex flex-wrap gap-1.5";
+
+    itens.forEach(frase => {
+      const usado = textoAtual.includes(frase);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = "+ " + frase;
+      btn.className = "px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition-all cursor-pointer text-left " +
+        (usado ? "bg-hospital text-white border-hospital" : "bg-white text-slate-600 border-slate-200 hover:bg-sky-50 hover:text-hospitalDark hover:border-hospital");
+      btn.onclick = () => alternarSugestao(frase, btn);
+      chipsWrap.appendChild(btn);
     });
 
+    box.appendChild(chipsWrap);
+    return box;
+  }
+
+  function alternarSugestao(frase, btnElement) {
+    const campo = document.getElementById("descricao");
+    let valor = campo.value.trim();
+
+    if (valor.includes(frase)) {
+      let partes = valor.split(";").map(p => p.trim()).filter(p => p && p !== frase);
+      campo.value = partes.join("; ");
+      btnElement.classList.remove("bg-hospital", "text-white", "border-hospital");
+      btnElement.classList.add("bg-white", "text-slate-600", "border-slate-200");
+    } else {
+      campo.value = valor ? `${valor}; ${frase}` : frase;
+      btnElement.classList.add("bg-hospital", "text-white", "border-hospital");
+      btnElement.classList.remove("bg-white", "text-slate-600", "border-slate-200");
+    }
+  }
+
+  function limparObservacao() {
+    document.getElementById("descricao").value = "";
+    atualizarSugestoes();
+  }
+
+  // ---------- Tema ----------
+  function toggleTheme() {
+    const isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('chamados_ti_theme', isDark ? 'dark' : 'light'); } catch(e) {}
+  }
+
+  function showToast(msg, type = 'success') {
+    const colors = { success: 'bg-emerald-600', error: 'bg-red-600', warning: 'bg-amber-500' };
+    const el = document.createElement('div');
+    el.className = `${colors[type] || colors.success} text-white text-sm font-semibold px-4 py-3 rounded-xl shadow-lg`;
+    el.textContent = msg;
+    document.getElementById('toast-container').appendChild(el);
+    setTimeout(() => el.remove(), 3500);
+  }
+
+  // ---------- Envio ----------
+  function enviarParaWhatsApp() {
+    const numeroTI = "5598992141185";
+    const setor = document.getElementById("setor").value;
+    const descricao = document.getElementById("descricao").value.trim() || "Nenhuma observação informada.";
+    const problemasSelecionados = Array.from(document.querySelectorAll('.problema-btn.is-active')).map(b => b.dataset.value);
+
+    if (!setor.trim()) {
+      showToast("Toque no botão do seu setor antes de enviar.", "warning");
+      return;
+    }
+    if (problemasSelecionados.length === 0) {
+      showToast("Selecione pelo menos um problema da lista.", "warning");
+      return;
+    }
+
+    const agora = new Date();
+    const dataFormatada = agora.toLocaleDateString('pt-BR');
+    const horaFormatada = agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
     const listaProblemasTexto = problemasSelecionados.map(p => `• ${p}`).join('\n');
 
-    const texto = `*NOVO CHAMADO DE TI (N1)*\n\n` +
-                  `*Data/Hora:* ${dataHoraFormatada}\n` +
-                  `*Solicitante:* ${nome}\n` +
-                  `*Setor/Local:* ${setor}\n` +
-                  `*Urgência:* ${prioridade}\n\n` +
-                  `*Problema(s) Relatado(s):*\n${listaProblemasTexto}\n\n` +
-                  `*Detalhes:* ${descricao}`;
+    const texto = `*NOVO CHAMADO DE TI (N1)*\n` +
+      `📅 *Data:* ${dataFormatada} às *${horaFormatada}*\n` +
+      `🏥 *Setor:* ${setor}\n` +
+      `🚨 *Urgência:* ${urgenciaSelecionada}\n\n` +
+      `*Problema(s) Relatado(s):*\n${listaProblemasTexto}\n\n` +
+      `*Observação:* ${descricao}`;
 
     const urlWhatsApp = `https://wa.me/${numeroTI}?text=${encodeURIComponent(texto)}`;
     window.open(urlWhatsApp, "_blank");
-}
-</script>
+  }
 
+  // ---------- Bootstrap ----------
+  document.addEventListener('DOMContentLoaded', () => {
+    renderProblemas();
+    renderUrgencias();
+
+    const salvo = localStorage.getItem("ultimoSetorTI");
+    if (salvo && setores.includes(salvo)) {
+      selecionarSetor(salvo);
+    } else {
+      renderizarSetores();
+    }
+
+    atualizarSugestoes();
+    atualizarRelogio();
+    setInterval(atualizarRelogio, 1000);
+    lucide.createIcons();
+  });
+</script>
 </body>
 </html>
